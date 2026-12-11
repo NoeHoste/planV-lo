@@ -23,7 +23,7 @@ function exportICS() {
     const de = next.toISOString().slice(0, 10).replace(/-/g, '')
     return ['BEGIN:VEVENT', `UID:planvelo-${ds}@planvelo`, `DTSTAMP:20261210T000000Z`, `DTSTART;VALUE=DATE:${ds}`, `DTEND;VALUE=DATE:${de}`,
       `SUMMARY:${esc(`${d.type === 'run' ? '🏃' : d.type === 'gym' ? '💪' : '🚴'} ${d.title}${d.km ? ` (${d.km} km)` : ''}`)}`,
-      `DESCRIPTION:${esc(`Durée : ${d.duration}\\nCible : ${d.target}${(() => { const f = fuelPlan(d); return f ? `\\nRavito (${f.total} g) : ${f.bottles.map((b) => `${b.ml} ml ${b.content}`).join(' + ')}${f.intakes.map((x) => `\\n${fmtClock(x.t)} ${itemsLabel(x.items)}`).join('')}` : '' })()}`)}`, 'END:VEVENT'].join('\r\n')
+      `DESCRIPTION:${esc(`Durée : ${d.duration}\\nCible : ${d.target}${(() => { const f = fuelPlan(d); return f ? `\\nRavito (${f.total} g) : ${f.bottles.map((b) => b.content === 'iso' ? `${b.ml} ml iso ${b.g} g` : `${b.ml} ml eau`).join(' + ')}${f.intakes.map((x) => `\\n${fmtClock(x.t)} ${itemsLabel(x.items)}`).join('')}` : '' })()}`)}`, 'END:VEVENT'].join('\r\n')
   })
   downloadFile('plan-velo-5000km.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PlanVelo//FR', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n'), 'text/calendar')
 }
@@ -34,11 +34,11 @@ function FuelSettings() {
   return (
     <section className="card">
       <h2>Mon ravito</h2>
-      <p className="muted small">Produits : iso, gels de 30 g et 45 g, barres de 20 g. Bidons : 2 × 550 ml + 1 × 950 ml.</p>
-      <label className="field">Glucides dans un bidon d'iso de 550 ml (g)
-        <input inputMode="numeric" value={p.isoPer550} onChange={(e) => upd('isoPer550', +e.target.value || 0)} />
+      <p className="muted small">Produits : iso, gels de 30 g et 45 g, barres de 20 g. Bidons : 2 × 550 ml (iso) + 1 × 950 ml (eau).</p>
+      <label className="field">Iso max dans un bidon de 550 ml (g)
+        <input inputMode="numeric" value={p.isoMax} onChange={(e) => upd('isoMax', Math.min(120, +e.target.value || 0))} />
       </label>
-      <p className="muted small">Regarde l'étiquette de ta poudre : g de glucides par dose × nombre de doses dans 550 ml. Par défaut 33 g (≈ 30 g / 500 ml).</p>
+      <p className="muted small">L'iso ne va que dans les bidons de 550 ml ; le 950 reste à l'eau. La dose est calculée pour chaque séance, sans dépasser ce maximum.</p>
       <label className="field">Je mange toutes les (min)
         <input inputMode="numeric" value={p.every} onChange={(e) => upd('every', Math.max(15, +e.target.value || 45))} />
       </label>

@@ -161,7 +161,7 @@ export const GUIDE = [
     items: [
       ['Avant', 'Repas riche en glucides 2–3 h avant les longues sorties (~120–150 g).'],
       ['Pendant', '~60 g de glucides/h dès 2 h de sortie, ~70 g/h au-delà de 3 h. Chaque séance a son ravito détaillé (bidons, gels 30/45, barres 20) calculé pour une prise toutes les 45 min, la 1re à 30 min. Alertes Garmin sur le temps.'],
-      ['Exemple 12/12 (4 h 15)', '3 bidons d\'iso (950 + 2×550 ml, ~140 g) + 6 barres + 2 gels 30 → ~300 g, soit ~70 g/h.'],
+      ['Exemple 12/12 (4 h 15)', '2 bidons de 550 ml à 80 g d\'iso + 950 ml d\'eau, 4 barres + 2 gels 30 → ~300 g, soit ~70 g/h.'],
       ['Froid', 'Les gels durcissent : garde-les dans une poche intérieure.'],
       ['Hydratation', '400–600 ml/h dehors, ~750 ml/h en salle. Une petite gorgée toutes les 10–15 min ne suffit pas : prends 3–4 bonnes gorgées (~100 ml) à chaque fois. 300–500 mg de sodium/h. Bidon isotherme pour garder l\'iso tiède.'],
       ['Après', 'Dans l\'heure : glucides + 25–30 g de protéines (1,5 scoop de whey), créatine comme d\'habitude.']
