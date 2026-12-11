@@ -40,7 +40,7 @@ export function buildFuel({ min, carbs, rate, bottles, isoMax = 90, every = 45, 
   }
   if (!best) best = { set: [...bottles], sum: bottles.reduce((s, v) => s + v, 0) }
   const gap = fluid - best.sum
-  const refillCount = gap > 150 ? Math.ceil(gap / ISO_SIZE) : 0
+  const refillCount = gap > 150 ? Math.ceil((gap * 0.9) / ISO_SIZE) : 0
 
   // Horaires des prises
   const times = []
