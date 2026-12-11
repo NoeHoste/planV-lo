@@ -3,6 +3,7 @@ import { getConfig, setConfig, startAuth, disconnect, redirectUri, setManualRefr
 import { downloadFile, load } from '../lib/storage'
 import { DAYS } from '../data/plan'
 import { km, localDate } from '../lib/stats'
+import { getFuelPrefs, setFuelPrefs, fuelPlan, fmtClock, itemsLabel } from '../lib/fuel'
 
 function exportCSV(activities) {
   const cols = ['date', 'nom', 'type', 'home_trainer', 'km', 'temps_mouvement_min', 'denivele_m', 'vitesse_kmh', 'fc_moy', 'fc_max', 'watts_moy', 'watts_norm', 'cadence', 'kj', 'strava_id']
@@ -22,9 +23,27 @@ function exportICS() {
     const de = next.toISOString().slice(0, 10).replace(/-/g, '')
     return ['BEGIN:VEVENT', `UID:planvelo-${ds}@planvelo`, `DTSTAMP:20261210T000000Z`, `DTSTART;VALUE=DATE:${ds}`, `DTEND;VALUE=DATE:${de}`,
       `SUMMARY:${esc(`${d.type === 'run' ? '🏃' : d.type === 'gym' ? '💪' : '🚴'} ${d.title}${d.km ? ` (${d.km} km)` : ''}`)}`,
-      `DESCRIPTION:${esc(`Durée : ${d.duration}\\nCible : ${d.target}`)}`, 'END:VEVENT'].join('\r\n')
+      `DESCRIPTION:${esc(`Durée : ${d.duration}\\nCible : ${d.target}${(() => { const f = fuelPlan(d); return f ? `\\nRavito (${f.total} g) : ${f.bottles.map((b) => `${b.ml} ml ${b.content}`).join(' + ')}${f.intakes.map((x) => `\\n${fmtClock(x.t)} ${itemsLabel(x.items)}`).join('')}` : '' })()}`)}`, 'END:VEVENT'].join('\r\n')
   })
   downloadFile('plan-velo-5000km.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PlanVelo//FR', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n'), 'text/calendar')
+}
+
+function FuelSettings() {
+  const [p, setP] = useState(getFuelPrefs())
+  const upd = (k, v) => { const n = { ...p, [k]: v }; setP(n); setFuelPrefs(n) }
+  return (
+    <section className="card">
+      <h2>Mon ravito</h2>
+      <p className="muted small">Produits : iso, gels de 30 g et 45 g, barres de 20 g. Bidons : 2 × 550 ml + 1 × 950 ml.</p>
+      <label className="field">Glucides dans un bidon d'iso de 550 ml (g)
+        <input inputMode="numeric" value={p.isoPer550} onChange={(e) => upd('isoPer550', +e.target.value || 0)} />
+      </label>
+      <p className="muted small">Regarde l'étiquette de ta poudre : g de glucides par dose × nombre de doses dans 550 ml. Par défaut 33 g (≈ 30 g / 500 ml).</p>
+      <label className="field">Je mange toutes les (min)
+        <input inputMode="numeric" value={p.every} onChange={(e) => upd('every', Math.max(15, +e.target.value || 45))} />
+      </label>
+    </section>
+  )
 }
 
 export default function Settings({ connected, athlete, activities, onSync, syncing, lastSync, installPrompt, onInstall }) {
@@ -83,6 +102,8 @@ export default function Settings({ connected, athlete, activities, onSync, synci
           </>
         )}
       </section>
+
+      <FuelSettings />
 
       <section className="card">
         <h2>Installer l'app</h2>

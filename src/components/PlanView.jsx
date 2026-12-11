@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { TYPE_META, KEY_SESSIONS, LEG_DAY, WEEK_LOAD } from '../data/plan'
 import { dayLabel, fmtKm, localDate, km, fmtDur } from '../lib/stats'
+import Fuel from './Fuel'
 
 const STATUS = {
   done: ['✅', 'Fait'],
@@ -34,6 +35,7 @@ export function DayDetail({ day, open: forceOpen }) {
       {(key || day.gym) && !forceOpen && (
         <button className="link" onClick={() => setOpen(!open)}>{open ? 'Masquer le détail' : 'Voir le détail de la séance'}</button>
       )}
+      <Fuel day={day} />
       {show && key && (
         <div className="session">
           <h4>{key.title}</h4>
