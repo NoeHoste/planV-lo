@@ -4,6 +4,8 @@ import { isCountedRide, isBike, fmtKm, fmtDur, fmtSpeed, km, localDate, dayLong 
 import { StreamChart, RouteMap } from './Charts'
 import { HR_ZONES, ZONE_COLORS } from '../data/plan'
 import { load, save } from '../lib/storage'
+import { ReviewCard } from './Review'
+import { ZONES, groupForActivity } from '../lib/reviewSpec'
 
 const SPORT_LABEL = {
   Ride: 'Route', VirtualRide: 'Virtuel', GravelRide: 'Gravel', MountainBikeRide: 'VTT', EMountainBikeRide: 'VTT élec.', EBikeRide: 'Vélo élec.',
@@ -77,7 +79,8 @@ function zoneDistribution(hr) {
   return counts.map((c) => c / hr.length)
 }
 
-export function ActivityDetail({ activity, onClose, excluded, setExcluded }) {
+export function ActivityDetail({ activity, onClose, excluded, setExcluded, activities = [] }) {
+  const [sDone, setSDone] = useState(false)
   const [detail, setDetail] = useState(() => load('detail.' + activity.id, null))
   const [streams, setStreams] = useState(null)
   const [err, setErr] = useState('')
@@ -85,7 +88,7 @@ export function ActivityDetail({ activity, onClose, excluded, setExcluded }) {
   useEffect(() => {
     let alive = true
     getActivity(activity.id).then((d) => { if (alive) { setDetail(d); save('detail.' + activity.id, { description: d.description, calories: d.calories, device_name: d.device_name, gear: d.gear?.name, laps: (d.laps || []).map((l) => ({ name: l.name, distance: l.distance, moving_time: l.moving_time, average_heartrate: l.average_heartrate, average_watts: l.average_watts, average_speed: l.average_speed, average_cadence: l.average_cadence })) }) } }).catch((e) => alive && setErr(e.message))
-    getStreams(activity.id).then((s) => alive && setStreams(s)).catch(() => {})
+    getStreams(activity.id).then((s) => alive && setStreams(s)).catch(() => {}).finally(() => alive && setSDone(true))
     const onKey = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
     return () => { alive = false; window.removeEventListener('keydown', onKey) }
@@ -133,6 +136,10 @@ export function ActivityDetail({ activity, onClose, excluded, setExcluded }) {
         <div className="stat-grid">
           {stats.map(([l, v]) => <div key={l}><span>{l}</span><b>{v}</b></div>)}
         </div>
+        {(() => {
+          const g = groupForActivity(activity, activities, excluded)
+          return g && sDone ? <div className="rv-wrap"><h4>📝 Review de la séance</h4><ReviewCard group={g} zones={ZONES} all={activities} streams={streams ? { [activity.id]: streams } : null} defaultOpen /></div> : null
+        })()}
         {(detail?.device_name || detail?.gear) && <p className="muted small">{[detail.gear, detail.device_name].filter(Boolean).join(' · ')}</p>}
 
         {zones && (

@@ -4,6 +4,8 @@ import { DayDetail } from './PlanView'
 import { TYPE_META, GOAL_KM, PLAN_START, PLAN_END } from '../data/plan'
 import { fmtKm, dayLong, fmtDur, km, localDate, addDays } from '../lib/stats'
 import { load, save } from '../lib/storage'
+import { DayReviews } from './Review'
+import { ZONES, groupsForDate } from '../lib/reviewSpec'
 
 function CheckIn({ today }) {
   const [all, setAll] = useState(() => load('checkins', {}))
@@ -32,7 +34,7 @@ function CheckIn({ today }) {
   )
 }
 
-export default function Dashboard({ stats, onOpenActivity, goTo }) {
+export default function Dashboard({ stats, onOpenActivity, goTo, activities = [], excluded = [] }) {
   const { yearKm, remaining, daysLeft, required, delta, days, today, weekList, connected, done, goalDate } = stats
   const todayPlan = days.find((d) => d.date === today)
   const next = days.find((d) => d.date > today && d.type !== 'rest')
@@ -75,6 +77,8 @@ export default function Dashboard({ stats, onOpenActivity, goTo }) {
       {!inPlan && today < PLAN_START && (
         <section className="card"><div className="eyebrow">Le plan démarre le 11/12</div><DayDetail day={days[0]} open /></section>
       )}
+
+      <DayReviews groups={groupsForDate(today, activities, excluded)} zones={ZONES} all={activities} />
 
       {next && (
         <section className="card compact">

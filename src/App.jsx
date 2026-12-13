@@ -84,14 +84,14 @@ export default function App() {
       {error && <div className="alert danger banner" onClick={() => setError('')}>{error}</div>}
 
       <main>
-        {tab === 'home' && <Dashboard stats={stats} onOpenActivity={setOpen} goTo={goTo} />}
+        {tab === 'home' && <Dashboard stats={stats} onOpenActivity={setOpen} goTo={goTo} activities={activities} excluded={excluded} />}
         {tab === 'plan' && <PlanView stats={stats} onOpenActivity={setOpen} />}
         {tab === 'acts' && <Activities activities={activities} excluded={excluded} setExcluded={setExcluded} onOpen={setOpen} connected={connected && activities.length > 0} goTo={goTo} />}
         {tab === 'guide' && <Guide />}
         {tab === 'settings' && <Settings connected={connected} athlete={athlete} activities={activities} onSync={sync} syncing={syncing} lastSync={lastSync} installPrompt={installPrompt} onInstall={install} />}
       </main>
 
-      {open && <ActivityDetail activity={open} onClose={() => setOpen(null)} excluded={excluded} setExcluded={setExcluded} />}
+      {open && <ActivityDetail activity={open} onClose={() => setOpen(null)} excluded={excluded} setExcluded={setExcluded} activities={activities} />}
 
       <nav className="tabs">
         {TABS.map(([k, l, i]) => (
