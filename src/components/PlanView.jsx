@@ -70,7 +70,7 @@ export default function PlanView({ stats, onOpenActivity }) {
         <div className="load">
           {WEEK_LOAD.map((w) => (
             <div key={w.label} className="load-item">
-              <div className="load-bar"><i style={{ height: `${(w.km / 320) * 100}%` }} /></div>
+              <div className="load-bar"><i style={{ height: `${(w.km / Math.max(...WEEK_LOAD.map((x) => x.km))) * 100}%` }} /></div>
               <b>{w.km}</b><span>{w.label}</span>
             </div>
           ))}
@@ -120,7 +120,7 @@ export default function PlanView({ stats, onOpenActivity }) {
           </section>
         )
       })}
-      <p className="muted small center">Course à pied : veille sans vélo dans la mesure du possible (16/12 : compromis, Z2 très légère le 15).</p>
+      <p className="muted small center">Toutes les séances vélo se font sur route. Course à pied (26/12) : footing facile, palpation du tibia avant.</p>
     </div>
   )
 }

@@ -75,7 +75,7 @@ export default function Dashboard({ stats, onOpenActivity, goTo, activities = []
         </section>
       )}
       {!inPlan && today < PLAN_START && (
-        <section className="card"><div className="eyebrow">Le plan démarre le 11/12</div><DayDetail day={days[0]} open /></section>
+        <section className="card"><div className="eyebrow">Le plan démarre le 18/12</div><DayDetail day={days[0]} open /></section>
       )}
 
       <DayReviews groups={groupsForDate(today, activities, excluded)} zones={ZONES} all={activities} />

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { HR_ZONES, POWER_ZONES, ZONE_COLORS, GUIDE, KEY_SESSIONS } from '../data/plan'
+import { HR_ZONES, POWER_ZONES, ZONE_COLORS, GUIDE } from '../data/plan'
 
 export default function Guide() {
   const [open, setOpen] = useState('knee')
@@ -22,17 +22,12 @@ export default function Guide() {
 
       <section className="card">
         <h2>Watts home trainer</h2>
-        <p className="muted small">FTP 272 W (Coros) en attendant le test du 14/12</p>
+        <p className="muted small">FTP 272 W (Coros)</p>
         <table className="ztable">
           <tbody>{POWER_ZONES.map((z, i) => (
             <tr key={z.zone}><td><i className="zdot" style={{ background: ZONE_COLORS[Math.min(i, 4)] }} />{z.zone}</td><td className="muted">{z.pct}</td><td><b>{z.w}</b></td></tr>
           ))}</tbody>
         </table>
-      </section>
-
-      <section className="card">
-        <h2>Test 20 min (14/12 et 04/01)</h2>
-        <dl className="dl">{KEY_SESSIONS.test.items.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       </section>
 
       {GUIDE.map((g) => (
