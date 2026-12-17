@@ -3,27 +3,27 @@
 export const GOAL_KM = 5000
 export const YEAR = 2026
 // Cumul au 17/12/2026 (route + home trainer), utilisé tant que Strava n'est pas connecté
-export const BASELINE = { date: '2026-12-17', km: 4489 }
+export const BASELINE = { date: '2026-12-17', km: 4489.3 }
 export const PLAN_START = '2026-12-18'
 export const PLAN_END = '2026-12-31'
 
 // type : road | ht | run | rest | gym
-// 4 489 + 511 km prévus = 5 000 km le 31/12
+// 4 489,3 + 510,7 km prévus = 5 000 km le 31/12
 export const DAYS = [
   { date: '2026-12-18', min: 150, type: 'road', title: 'Tempo en FC', duration: '2 h 30', km: 65, target: '3×12 min à 166–176 bpm', key: 'tempo', quality: true },
   { date: '2026-12-19', min: 230, type: 'road', title: 'Sortie longue', duration: '3 h 50', km: 100, target: 'FC moy. 140–155', risk: true, key: 'long' },
   { date: '2026-12-20', min: 0, type: 'rest', title: 'Repos vélo (haut du corps OK)', duration: '—', km: 0, target: '—' },
-  { date: '2026-12-21', min: 105, type: 'road', title: 'Endurance souple', duration: '1 h 45', km: 45, target: 'Z1–Z2' },
-  { date: '2026-12-22', min: 140, type: 'road', title: 'Endurance', duration: '2 h 20', km: 60, target: 'Z2' },
+  { date: '2026-12-21', min: 95, type: 'road', title: 'Endurance souple', duration: '1 h 35', km: 40, target: 'Z1–Z2' },
+  { date: '2026-12-22', min: 105, type: 'road', title: 'Endurance', duration: '1 h 45', km: 45, target: 'Z2' },
   { date: '2026-12-23', min: 120, type: 'road', title: 'VO2max 5×4 min à la sensation', duration: '2 h', km: 50, target: '5×4 min RPE 9, FC ≥ 185 en fin de répétition', risk: true, key: 'vo2', quality: true },
-  { date: '2026-12-24', min: 115, type: 'road', title: 'Endurance, 9 h → 11 h 10 (matin)', duration: '1 h 55', km: 50, target: 'Z2', risk: true },
+  { date: '2026-12-24', min: 95, type: 'road', title: 'Endurance, 9 h → 10 h 50 (matin)', duration: '1 h 35', km: 40, target: 'Z2', risk: true },
   { date: '2026-12-25', min: 0, type: 'rest', title: 'Repos (Noël)', duration: '—', km: 0, target: '—' },
   { date: '2026-12-26', min: 30, type: 'run', title: 'Footing facile', duration: '30 min (~5 km)', km: 0, target: 'FC < 160, palpation avant' },
   { date: '2026-12-27', min: 200, type: 'road', title: 'Sortie longue', duration: '3 h 20', km: 85, target: 'FC moy. 140–155', risk: true, key: 'long' },
-  { date: '2026-12-28', min: 60, type: 'road', title: 'Récupération active', duration: '1 h', km: 25, target: 'Z1 < 146, RPE 2–3' },
+  { date: '2026-12-28', min: 80, type: 'road', title: 'Endurance souple', duration: '1 h 20', km: 35, target: 'Z1–Z2' },
   { date: '2026-12-29', min: 0, type: 'rest', title: 'Repos vélo (marge)', duration: '—', km: 0, target: 'Rattrapage en Z1–Z2 seulement si retard', margin: true },
   { date: '2026-12-30', min: 0, type: 'gym', title: 'Repos vélo + jambes allégées', duration: '—', km: 0, target: '—', margin: true, gym: 'legs' },
-  { date: '2026-12-31', min: 75, type: 'road', title: 'Endurance → 5 000 km 🎯 (matin)', duration: '1 h 15', km: 31, target: 'Z2, juste ce qu\'il faut pour atteindre 5 000 km', milestone: true }
+  { date: '2026-12-31', min: 120, type: 'road', title: 'Endurance → 5 000 km 🎯 (matin)', duration: '2 h', km: 50.7, target: 'Z2, juste ce qu\'il faut pour atteindre 5 000 km', milestone: true }
 ]
 
 export const TYPE_META = {
@@ -36,8 +36,8 @@ export const TYPE_META = {
 
 export const WEEK_LOAD = [
   { label: '18–20/12', km: 165 },
-  { label: '21–27/12', km: 290 },
-  { label: '28–31/12', km: 56 }
+  { label: '21–27/12', km: 260 },
+  { label: '28–31/12', km: 85.7 }
 ]
 
 export const HR_ZONES = [
