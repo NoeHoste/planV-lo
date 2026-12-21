@@ -1,29 +1,26 @@
-// Plan vélo 18/12/2026 – 31/12/2026 : objectif 5 000 km pile le 31/12
+// Plan vélo 21/12/2026 – 31/12/2026 : objectif 5 000 km pile le 31/12
 
 export const GOAL_KM = 5000
 export const YEAR = 2026
-// Cumul au 17/12/2026 (route + home trainer), utilisé tant que Strava n'est pas connecté
-export const BASELINE = { date: '2026-12-17', km: 4489.3 }
-export const PLAN_START = '2026-12-18'
+// Cumul au 20/12/2026 (route + home trainer), utilisé tant que Strava n'est pas connecté
+export const BASELINE = { date: '2026-12-20', km: 4665.5 }
+export const PLAN_START = '2026-12-21'
 export const PLAN_END = '2026-12-31'
 
 // type : road | ht | run | rest | gym
-// 4 489,3 + 510,7 km prévus = 5 000 km le 31/12
+// 4 665,5 + 334,5 km prévus = 5 000 km le 31/12
 export const DAYS = [
-  { date: '2026-12-18', min: 150, type: 'road', title: 'Tempo en FC', duration: '2 h 30', km: 65, target: '3×12 min à 166–176 bpm', key: 'tempo', quality: true },
-  { date: '2026-12-19', min: 230, type: 'road', title: 'Sortie longue', duration: '3 h 50', km: 100, target: 'FC moy. 140–155', risk: true, key: 'long' },
-  { date: '2026-12-20', min: 0, type: 'rest', title: 'Repos vélo (haut du corps OK)', duration: '—', km: 0, target: '—' },
   { date: '2026-12-21', min: 95, type: 'road', title: 'Endurance souple', duration: '1 h 35', km: 40, target: 'Z1–Z2' },
-  { date: '2026-12-22', min: 105, type: 'road', title: 'Endurance', duration: '1 h 45', km: 45, target: 'Z2' },
+  { date: '2026-12-22', min: 95, type: 'road', title: 'Endurance', duration: '1 h 35', km: 40, target: 'Z2' },
   { date: '2026-12-23', min: 120, type: 'road', title: 'VO2max 5×4 min à la sensation', duration: '2 h', km: 50, target: '5×4 min RPE 9, FC ≥ 185 en fin de répétition', risk: true, key: 'vo2', quality: true },
-  { date: '2026-12-24', min: 95, type: 'road', title: 'Endurance, 9 h → 10 h 50 (matin)', duration: '1 h 35', km: 40, target: 'Z2', risk: true },
+  { date: '2026-12-24', min: 80, type: 'road', title: 'Endurance, 9 h → 10 h 35 (matin)', duration: '1 h 20', km: 35, target: 'Z2', risk: true },
   { date: '2026-12-25', min: 0, type: 'rest', title: 'Repos (Noël)', duration: '—', km: 0, target: '—' },
   { date: '2026-12-26', min: 30, type: 'run', title: 'Footing facile', duration: '30 min (~5 km)', km: 0, target: 'FC < 160, palpation avant' },
   { date: '2026-12-27', min: 200, type: 'road', title: 'Sortie longue', duration: '3 h 20', km: 85, target: 'FC moy. 140–155', risk: true, key: 'long' },
   { date: '2026-12-28', min: 80, type: 'road', title: 'Endurance souple', duration: '1 h 20', km: 35, target: 'Z1–Z2' },
   { date: '2026-12-29', min: 0, type: 'rest', title: 'Repos vélo (marge)', duration: '—', km: 0, target: 'Rattrapage en Z1–Z2 seulement si retard', margin: true },
   { date: '2026-12-30', min: 0, type: 'gym', title: 'Repos vélo + jambes allégées', duration: '—', km: 0, target: '—', margin: true, gym: 'legs' },
-  { date: '2026-12-31', min: 120, type: 'road', title: 'Endurance → 5 000 km 🎯 (matin)', duration: '2 h', km: 50.7, target: 'Z2, juste ce qu\'il faut pour atteindre 5 000 km', milestone: true }
+  { date: '2026-12-31', min: 120, type: 'road', title: 'Endurance → 5 000 km 🎯 (matin)', duration: '2 h', km: 49.5, target: 'Z2, juste ce qu\'il faut pour atteindre 5 000 km', milestone: true }
 ]
 
 export const TYPE_META = {
@@ -35,9 +32,8 @@ export const TYPE_META = {
 }
 
 export const WEEK_LOAD = [
-  { label: '18–20/12', km: 165 },
-  { label: '21–27/12', km: 260 },
-  { label: '28–31/12', km: 85.7 }
+  { label: '21–27/12', km: 250 },
+  { label: '28–31/12', km: 84.5 }
 ]
 
 export const HR_ZONES = [
@@ -111,7 +107,7 @@ export const GUIDE = [
       ['Genou droit', 'Douleur à l\'avant du genou ≥ 3/10 pendant la sortie ou le lendemain matin (escaliers) → séance suivante en Z1, 1 h max, ou repos. Deux jours de suite → arrêt 48 h et avis du kiné.'],
       ['Tibia gauche', 'Palpation du tendon tibial postérieur avant chaque course. Si c\'est sensible → marche ou repos.'],
       ['Fatigue générale', 'FC repos ≥ 60 deux matins de suite, ou jambes trop lourdes pour atteindre la Z2 → séance du jour en Z1 courte. Les 29 et 30/12 servent de marge.'],
-      ['Plan B genou', 'Séances qualité (18/12 et 23/12) en Z2, puis sortie longue suivante −30 %. 5 000 km ne valent pas 6 semaines d\'arrêt.']
+      ['Plan B genou', 'Séance qualité (23/12) en Z2, puis sortie longue suivante −30 %. 5 000 km ne valent pas 6 semaines d\'arrêt.']
     ]
   },
   {
@@ -152,7 +148,7 @@ export const GUIDE = [
     title: 'Musculation',
     icon: '💪',
     items: [
-      ['Push / pull', '2 + 2 par semaine, RIR 1–2 pendant ce bloc. De préférence les jours de home trainer ou de sortie courte. Pas de salle le soir des sorties ≥ 100 km (19/12).'],
+      ['Push / pull', '2 + 2 par semaine, RIR 1–2 pendant ce bloc. De préférence les jours de home trainer ou de sortie courte. Pas de salle le soir de la sortie longue (27/12).'],
       ['Jambes', '1 séance allégée seulement (30/12), reprise normale en janvier.'],
       ['Abdos', 'Aucune contrainte.']
     ]
